@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Presensi Modern</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-calendar-check"></i> Sistem Presensi Digital</h1>
+            <p>Kelola kehadiran dengan mudah dan efisien</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Form Presensi</h2>
+                <form id="presensiForm" class="presensi-form">
+                    <div class="input-group">
+                        <label for="nama"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="keterangan"><i class="fas fa-info-circle"></i> Keterangan</label>
+                        <select id="keterangan" name="keterangan">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Izin">Izin</option>
+                            <option value="Sakit">Sakit</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Simpan Presensi
+                    </button>
+                </form>
+            </div>
+
+            <div class="data-section">
+                <div class="section-header">
+                    <h2>Data Presensi</h2>
+                    <button id="refreshBtn" class="btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalPresensi">0</h3>
+                            <p>Total Presensi</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon hadir">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalHadir">0</h3>
+                            <p>Hadir</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i> Memuat data...
+                </div>
+                
+                <div id="presensiList" class="presensi-list">
+                    <div class="no-data">Klik refresh untuk memuat data...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
